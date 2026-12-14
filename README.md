@@ -38,3 +38,10 @@ to the `<form>` tag (Netlify Forms, free tier). Or use a form service such as Fo
 2. Upload every file in this folder to it (all files sit at the top level, with no subfolders). Use "Add file → Upload files" and drag them in.
 3. Go to Settings → Pages → Build and deployment. Set Source to "Deploy from a branch", choose Branch `main` and folder `/ (root)`, then click Save.
 4. After about a minute the site is live at `https://YOUR-USERNAME.github.io/a-gift-of-memories/`.
+
+## Survey (Research page)
+The Research page has a "Take our survey" section with your Google Form built in, plus a button that
+opens it in a new tab. To change the form, replace the two `docs.google.com/forms/...` links in
+`research.html`: the button uses the link ending in `/viewform`, the embedded box the one ending in
+`/viewform?embedded=true`. If the box is too short or too tall for your form, change `height: 900px`
+under "Embedded Google Form survey" in `style.css`.
