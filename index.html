@@ -27,200 +27,13 @@
   </header>
 
   <main id="main">
-    <section class="memory-hero" aria-label="Photos of the people we have met">
-      <!-- Background: the scene below is drawn in code. To use a real landscape photo
-           instead, add a file named hero-bg.jpg to the site. It will cover the drawing. -->
-      <svg class="gh-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="ghSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#3f8fd2"/>
-            <stop offset=".16" stop-color="#9ccbcf"/>
-            <stop offset=".3" stop-color="#f3dd62"/>
-            <stop offset=".42" stop-color="#f7b73c"/>
-            <stop offset=".5" stop-color="#ee8a2c"/>
-          </linearGradient>
-          <radialGradient id="ghSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(345 290) scale(520 420)">
-            <stop offset="0" stop-color="#fffbe6"/>
-            <stop offset=".08" stop-color="#ffe98a" stop-opacity=".95"/>
-            <stop offset=".35" stop-color="#ffb43a" stop-opacity=".45"/>
-            <stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="ghRay" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/>
-            <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="ghForest" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5d6a35"/>
-            <stop offset=".35" stop-color="#3f5a2a"/>
-            <stop offset="1" stop-color="#22361b"/>
-          </linearGradient>
-          <linearGradient id="ghRiver" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#dfe6ea"/>
-            <stop offset=".5" stop-color="#b9cad5"/>
-            <stop offset="1" stop-color="#93aabb"/>
-          </linearGradient>
-          <linearGradient id="ghRock" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#b9c2c9"/>
-            <stop offset="1" stop-color="#6c7780"/>
-          </linearGradient>
-          <filter id="ghSoft"><feGaussianBlur stdDeviation="6"/></filter>
-          <filter id="ghBokeh"><feGaussianBlur stdDeviation="3"/></filter>
-        </defs>
-        <rect width="1600" height="900" fill="url(#ghSky)"/>
-        <!-- distant ridge -->
-        <path d="M0 318 C 200 300, 420 306, 640 304 S 1000 296, 1200 302 S 1450 300, 1600 308 L1600 360 L0 360 Z" fill="#5a5250" opacity=".8"/>
-        <!-- sun glow and rays -->
-        <rect width="1600" height="900" fill="url(#ghSun)"/>
-        <g opacity=".55" filter="url(#ghSoft)">
-          <polygon points="345,290 250,660 300,660" fill="url(#ghRay)"/>
-          <polygon points="345,290 330,700 380,700" fill="url(#ghRay)"/>
-          <polygon points="345,290 420,690 470,690" fill="url(#ghRay)"/>
-          <polygon points="345,290 520,640 575,640" fill="url(#ghRay)"/>
-          <polygon points="345,290 150,600 200,600" fill="url(#ghRay)"/>
-          <polygon points="345,290 610,560 650,545" fill="url(#ghRay)"/>
-        </g>
-        <!-- forest -->
-        <path d="M0 330 C 160 322, 300 330, 470 326 S 820 318, 1000 330 S 1350 332, 1600 326 L1600 900 L0 900 Z" fill="url(#ghForest)"/>
-        <g opacity=".55"><circle cx="518" cy="393" r="9.4" fill="#2f4a22"/><circle cx="1314" cy="371" r="8.2" fill="#4a6330"/><circle cx="60" cy="502" r="6.9" fill="#2f4a22"/><circle cx="882" cy="358" r="7.7" fill="#4a6330"/><circle cx="1009" cy="559" r="7.8" fill="#55703a"/><circle cx="79" cy="420" r="9.5" fill="#4a6330"/><circle cx="463" cy="391" r="5.3" fill="#38552a"/><circle cx="896" cy="598" r="9.0" fill="#4a6330"/><circle cx="596" cy="546" r="7.6" fill="#2f4a22"/><circle cx="990" cy="526" r="12.4" fill="#38552a"/><circle cx="745" cy="691" r="14.6" fill="#4a6330"/><circle cx="1271" cy="604" r="11.0" fill="#38552a"/><circle cx="840" cy="672" r="19.6" fill="#38552a"/><circle cx="974" cy="363" r="7.5" fill="#4a6330"/><circle cx="1211" cy="394" r="8.2" fill="#2f4a22"/><circle cx="1539" cy="365" r="7.8" fill="#38552a"/><circle cx="544" cy="470" r="10.4" fill="#55703a"/><circle cx="110" cy="371" r="6.0" fill="#2f4a22"/><circle cx="97" cy="605" r="16.2" fill="#55703a"/><circle cx="455" cy="484" r="12.5" fill="#2f4a22"/><circle cx="1505" cy="472" r="11.6" fill="#55703a"/><circle cx="94" cy="631" r="10.0" fill="#4a6330"/><circle cx="637" cy="688" r="16.6" fill="#4a6330"/><circle cx="719" cy="547" r="17.1" fill="#55703a"/><circle cx="1382" cy="442" r="8.9" fill="#38552a"/><circle cx="1092" cy="481" r="8.1" fill="#2f4a22"/><circle cx="282" cy="424" r="6.9" fill="#55703a"/><circle cx="1330" cy="405" r="6.9" fill="#4a6330"/><circle cx="670" cy="477" r="11.3" fill="#4a6330"/><circle cx="1105" cy="533" r="13.6" fill="#2f4a22"/><circle cx="731" cy="670" r="22.8" fill="#55703a"/><circle cx="637" cy="487" r="10.8" fill="#55703a"/><circle cx="100" cy="361" r="5.4" fill="#4a6330"/><circle cx="176" cy="566" r="8.4" fill="#4a6330"/><circle cx="859" cy="700" r="18.8" fill="#2f4a22"/><circle cx="1399" cy="571" r="9.1" fill="#38552a"/><circle cx="1529" cy="567" r="12.9" fill="#2f4a22"/><circle cx="1358" cy="717" r="17.0" fill="#55703a"/><circle cx="499" cy="390" r="10.0" fill="#38552a"/><circle cx="766" cy="601" r="14.4" fill="#4a6330"/><circle cx="1522" cy="538" r="8.4" fill="#2f4a22"/><circle cx="1213" cy="450" r="11.2" fill="#2f4a22"/><circle cx="1114" cy="436" r="8.3" fill="#4a6330"/><circle cx="569" cy="421" r="9.4" fill="#38552a"/><circle cx="1018" cy="571" r="16.8" fill="#4a6330"/><circle cx="1290" cy="650" r="19.0" fill="#4a6330"/><circle cx="320" cy="525" r="14.5" fill="#2f4a22"/><circle cx="1264" cy="517" r="8.5" fill="#38552a"/><circle cx="716" cy="696" r="24.4" fill="#38552a"/><circle cx="129" cy="374" r="7.5" fill="#38552a"/><circle cx="327" cy="575" r="18.4" fill="#2f4a22"/><circle cx="767" cy="586" r="17.5" fill="#2f4a22"/><circle cx="1335" cy="381" r="7.1" fill="#4a6330"/><circle cx="765" cy="404" r="10.8" fill="#38552a"/><circle cx="139" cy="699" r="20.4" fill="#55703a"/><circle cx="642" cy="700" r="20.5" fill="#4a6330"/><circle cx="1589" cy="346" r="7.5" fill="#55703a"/><circle cx="1290" cy="391" r="10.6" fill="#55703a"/><circle cx="1052" cy="470" r="10.9" fill="#4a6330"/><circle cx="34" cy="643" r="18.6" fill="#2f4a22"/><circle cx="843" cy="694" r="15.9" fill="#4a6330"/><circle cx="1322" cy="416" r="6.9" fill="#38552a"/><circle cx="802" cy="629" r="12.6" fill="#55703a"/><circle cx="1335" cy="358" r="8.9" fill="#55703a"/><circle cx="1060" cy="649" r="15.8" fill="#4a6330"/><circle cx="851" cy="537" r="7.0" fill="#55703a"/><circle cx="1242" cy="569" r="16.6" fill="#4a6330"/><circle cx="276" cy="517" r="14.2" fill="#2f4a22"/><circle cx="522" cy="535" r="12.9" fill="#2f4a22"/><circle cx="1413" cy="357" r="5.2" fill="#2f4a22"/><circle cx="1236" cy="530" r="12.9" fill="#2f4a22"/><circle cx="709" cy="571" r="13.4" fill="#4a6330"/><circle cx="1108" cy="509" r="11.9" fill="#55703a"/><circle cx="812" cy="430" r="9.5" fill="#38552a"/><circle cx="1476" cy="679" r="12.0" fill="#55703a"/><circle cx="219" cy="382" r="7.5" fill="#2f4a22"/><circle cx="1074" cy="500" r="8.4" fill="#38552a"/><circle cx="1254" cy="680" r="11.3" fill="#38552a"/><circle cx="229" cy="675" r="23.2" fill="#4a6330"/><circle cx="1195" cy="371" r="10.3" fill="#4a6330"/><circle cx="1584" cy="655" r="10.9" fill="#55703a"/><circle cx="1591" cy="490" r="10.3" fill="#38552a"/><circle cx="510" cy="613" r="8.2" fill="#55703a"/><circle cx="705" cy="342" r="5.8" fill="#38552a"/><circle cx="820" cy="360" r="10.5" fill="#4a6330"/><circle cx="1555" cy="375" r="6.1" fill="#2f4a22"/><circle cx="1449" cy="405" r="10.6" fill="#55703a"/><circle cx="1359" cy="595" r="19.7" fill="#55703a"/><circle cx="239" cy="689" r="17.8" fill="#38552a"/><circle cx="143" cy="357" r="8.5" fill="#55703a"/><circle cx="1432" cy="439" r="5.4" fill="#2f4a22"/><circle cx="1283" cy="367" r="10.0" fill="#2f4a22"/><circle cx="423" cy="382" r="4.4" fill="#55703a"/><circle cx="1483" cy="438" r="6.3" fill="#4a6330"/><circle cx="1501" cy="708" r="13.5" fill="#4a6330"/><circle cx="323" cy="455" r="8.3" fill="#4a6330"/><circle cx="464" cy="528" r="8.6" fill="#38552a"/><circle cx="1286" cy="718" r="10.2" fill="#2f4a22"/><circle cx="1173" cy="547" r="9.1" fill="#55703a"/><circle cx="393" cy="507" r="13.2" fill="#55703a"/><circle cx="1050" cy="545" r="17.1" fill="#38552a"/><circle cx="1100" cy="713" r="14.9" fill="#4a6330"/><circle cx="648" cy="469" r="6.2" fill="#4a6330"/><circle cx="23" cy="576" r="18.1" fill="#55703a"/><circle cx="261" cy="368" r="9.9" fill="#38552a"/><circle cx="958" cy="602" r="8.3" fill="#4a6330"/><circle cx="252" cy="507" r="9.0" fill="#38552a"/><circle cx="1556" cy="546" r="9.7" fill="#38552a"/><circle cx="349" cy="405" r="7.3" fill="#2f4a22"/><circle cx="759" cy="529" r="8.8" fill="#2f4a22"/><circle cx="145" cy="650" r="10.5" fill="#2f4a22"/><circle cx="630" cy="450" r="11.1" fill="#2f4a22"/><circle cx="937" cy="539" r="15.3" fill="#55703a"/><circle cx="1223" cy="612" r="14.5" fill="#38552a"/><circle cx="1159" cy="583" r="8.0" fill="#55703a"/><circle cx="1174" cy="648" r="10.4" fill="#2f4a22"/><circle cx="1322" cy="560" r="17.7" fill="#4a6330"/><circle cx="136" cy="351" r="7.9" fill="#2f4a22"/><circle cx="603" cy="509" r="6.8" fill="#2f4a22"/><circle cx="1002" cy="597" r="14.0" fill="#2f4a22"/><circle cx="731" cy="362" r="10.3" fill="#2f4a22"/><circle cx="1055" cy="360" r="8.9" fill="#38552a"/><circle cx="1295" cy="661" r="12.1" fill="#4a6330"/><circle cx="369" cy="585" r="13.3" fill="#55703a"/><circle cx="123" cy="686" r="13.4" fill="#2f4a22"/><circle cx="987" cy="582" r="8.4" fill="#4a6330"/><circle cx="531" cy="586" r="16.2" fill="#4a6330"/><circle cx="20" cy="358" r="5.7" fill="#2f4a22"/><circle cx="1107" cy="595" r="11.4" fill="#38552a"/><circle cx="743" cy="515" r="7.7" fill="#4a6330"/><circle cx="499" cy="368" r="7.4" fill="#38552a"/><circle cx="734" cy="651" r="22.3" fill="#55703a"/><circle cx="1590" cy="484" r="15.0" fill="#4a6330"/><circle cx="119" cy="370" r="9.3" fill="#38552a"/><circle cx="1524" cy="386" r="10.4" fill="#38552a"/><circle cx="1419" cy="606" r="10.8" fill="#55703a"/><circle cx="631" cy="396" r="11.8" fill="#55703a"/><circle cx="649" cy="615" r="13.5" fill="#55703a"/><circle cx="506" cy="658" r="8.7" fill="#38552a"/><circle cx="1343" cy="381" r="11.0" fill="#2f4a22"/></g>
-        <!-- river -->
-        <path d="M1600 372 C 1480 372, 1380 385, 1300 420 C 1210 460, 1120 470, 980 475 C 860 480, 760 500, 650 560 C 560 610, 500 680, 470 760 L 900 760 C 930 700, 980 640, 1060 610 C 1180 565, 1330 520, 1420 470 C 1490 430, 1550 400, 1600 395 Z" fill="url(#ghRiver)"/>
-        <path d="M1600 372 C 1480 372, 1380 385, 1300 420 C 1210 460, 1120 470, 980 475" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-        <!-- little town on the right bank -->
-        <g>
-          <rect x="1380" y="500" width="26" height="14" fill="#c9503a"/><rect x="1414" y="492" width="20" height="16" fill="#e9e4dc"/>
-          <rect x="1442" y="505" width="28" height="13" fill="#b54434"/><rect x="1478" y="488" width="22" height="15" fill="#e9e4dc"/>
-          <rect x="1330" y="530" width="30" height="14" fill="#c25a3e"/><rect x="1500" y="515" width="26" height="14" fill="#d2d6da"/>
-          <rect x="1540" y="498" width="24" height="15" fill="#c9503a"/><rect x="1290" y="560" width="26" height="13" fill="#e9e4dc"/>
-        </g>
-        <!-- foreground trees -->
-        <g fill="#1d3116"><circle cx="719" cy="812" r="77"/><circle cx="742" cy="802" r="61"/><circle cx="264" cy="734" r="63"/><circle cx="1298" cy="592" r="49"/><circle cx="104" cy="835" r="66"/><circle cx="21" cy="894" r="78"/><circle cx="1062" cy="823" r="42"/><circle cx="-24" cy="740" r="38"/><circle cx="273" cy="642" r="36"/><circle cx="739" cy="788" r="73"/><circle cx="833" cy="828" r="57"/><circle cx="1076" cy="791" r="48"/><circle cx="1646" cy="899" r="73"/><circle cx="1153" cy="667" r="45"/><circle cx="441" cy="584" r="69"/><circle cx="631" cy="869" r="52"/><circle cx="1579" cy="848" r="35"/><circle cx="307" cy="869" r="56"/><circle cx="1617" cy="695" r="38"/><circle cx="1020" cy="856" r="47"/><circle cx="98" cy="673" r="78"/><circle cx="1239" cy="600" r="46"/><circle cx="122" cy="580" r="71"/><circle cx="252" cy="750" r="55"/><circle cx="274" cy="809" r="41"/><circle cx="1044" cy="723" r="54"/><circle cx="312" cy="652" r="79"/><circle cx="1316" cy="663" r="75"/><circle cx="308" cy="694" r="73"/><circle cx="1041" cy="720" r="80"/><circle cx="313" cy="648" r="70"/><circle cx="509" cy="759" r="38"/><circle cx="103" cy="758" r="46"/><circle cx="972" cy="774" r="55"/><circle cx="1581" cy="724" r="61"/><circle cx="1423" cy="622" r="42"/><circle cx="1494" cy="838" r="46"/><circle cx="273" cy="811" r="77"/><circle cx="284" cy="883" r="75"/><circle cx="976" cy="784" r="40"/><circle cx="16" cy="887" r="46"/><circle cx="1148" cy="751" r="72"/><circle cx="964" cy="759" r="43"/><circle cx="1175" cy="583" r="45"/><circle cx="901" cy="870" r="63"/><circle cx="426" cy="872" r="44"/><circle cx="-22" cy="652" r="55"/><circle cx="53" cy="620" r="52"/><circle cx="923" cy="726" r="51"/><circle cx="1465" cy="893" r="65"/><circle cx="1125" cy="817" r="41"/><circle cx="10" cy="566" r="76"/><circle cx="1142" cy="893" r="36"/><circle cx="1032" cy="796" r="68"/><circle cx="492" cy="900" r="38"/><circle cx="878" cy="847" r="76"/><circle cx="1203" cy="799" r="71"/><circle cx="1506" cy="680" r="66"/><circle cx="1481" cy="856" r="54"/><circle cx="1294" cy="854" r="61"/><circle cx="1012" cy="776" r="61"/><circle cx="985" cy="716" r="64"/><circle cx="1639" cy="859" r="68"/><circle cx="610" cy="847" r="61"/><circle cx="699" cy="868" r="39"/><circle cx="1225" cy="570" r="62"/><circle cx="768" cy="746" r="66"/><circle cx="795" cy="823" r="76"/><circle cx="385" cy="564" r="49"/><circle cx="1103" cy="741" r="43"/><rect x="0" y="820" width="1600" height="80"/></g>
-        <g fill="#2a4420" opacity=".6"><circle cx="719" cy="812" r="77"/><circle cx="1298" cy="592" r="49"/><circle cx="1062" cy="823" r="42"/><circle cx="739" cy="788" r="73"/><circle cx="1646" cy="899" r="73"/><circle cx="631" cy="869" r="52"/><circle cx="1617" cy="695" r="38"/><circle cx="1239" cy="600" r="46"/><circle cx="274" cy="809" r="41"/><circle cx="1316" cy="663" r="75"/><circle cx="313" cy="648" r="70"/><circle cx="972" cy="774" r="55"/><circle cx="1494" cy="838" r="46"/><circle cx="976" cy="784" r="40"/><circle cx="964" cy="759" r="43"/><circle cx="426" cy="872" r="44"/><circle cx="923" cy="726" r="51"/><circle cx="10" cy="566" r="76"/><circle cx="492" cy="900" r="38"/><circle cx="1506" cy="680" r="66"/><circle cx="1012" cy="776" r="61"/><circle cx="610" cy="847" r="61"/><circle cx="768" cy="746" r="66"/><circle cx="1103" cy="741" r="43"/></g>
-        <!-- rock ledge -->
-        <path d="M720 900 C 820 875, 1000 860, 1200 858 C 1350 856, 1480 845, 1600 840 L1600 900 Z" fill="url(#ghRock)"/>
-        <!-- tree in the top-left corner, backlit -->
-        <g fill="#ff9a2e" opacity=".6" filter="url(#ghSoft)"><circle cx="74" cy="145" r="24"/><circle cx="250" cy="173" r="18"/><circle cx="-34" cy="245" r="22"/><circle cx="186" cy="244" r="27"/><circle cx="267" cy="11" r="30"/><circle cx="377" cy="138" r="32"/><circle cx="282" cy="-18" r="32"/><circle cx="244" cy="62" r="18"/><circle cx="375" cy="121" r="31"/><circle cx="402" cy="94" r="33"/><circle cx="382" cy="-7" r="20"/><circle cx="169" cy="173" r="23"/><circle cx="203" cy="91" r="24"/><circle cx="241" cy="159" r="35"/><circle cx="282" cy="15" r="34"/><circle cx="233" cy="203" r="21"/><circle cx="359" cy="155" r="23"/><circle cx="-10" cy="250" r="37"/><circle cx="2" cy="232" r="25"/><circle cx="32" cy="60" r="32"/><circle cx="379" cy="-25" r="29"/><circle cx="-18" cy="204" r="24"/><circle cx="109" cy="-14" r="29"/><circle cx="-25" cy="27" r="25"/><circle cx="253" cy="13" r="18"/><circle cx="377" cy="67" r="36"/><circle cx="390" cy="88" r="26"/><circle cx="210" cy="179" r="29"/><circle cx="228" cy="171" r="36"/><circle cx="203" cy="107" r="31"/><circle cx="74" cy="62" r="37"/><circle cx="210" cy="146" r="17"/><circle cx="159" cy="157" r="17"/><circle cx="256" cy="175" r="18"/><circle cx="261" cy="119" r="31"/><circle cx="129" cy="200" r="32"/><circle cx="-29" cy="-19" r="31"/><circle cx="422" cy="45" r="26"/><circle cx="244" cy="69" r="24"/><circle cx="110" cy="86" r="29"/><circle cx="104" cy="88" r="32"/><circle cx="-27" cy="154" r="32"/><circle cx="109" cy="36" r="33"/><circle cx="75" cy="24" r="26"/><circle cx="295" cy="-5" r="23"/><circle cx="120" cy="243" r="26"/><circle cx="371" cy="18" r="24"/><circle cx="177" cy="37" r="19"/><circle cx="214" cy="25" r="33"/><circle cx="362" cy="22" r="23"/><circle cx="347" cy="77" r="20"/><circle cx="100" cy="230" r="22"/><circle cx="126" cy="102" r="25"/><circle cx="35" cy="-38" r="36"/><circle cx="405" cy="36" r="32"/><circle cx="209" cy="58" r="24"/><circle cx="69" cy="-17" r="29"/><circle cx="98" cy="235" r="18"/><circle cx="-34" cy="213" r="20"/><circle cx="104" cy="185" r="27"/><circle cx="254" cy="76" r="22"/><circle cx="374" cy="122" r="33"/><circle cx="129" cy="27" r="28"/><circle cx="352" cy="18" r="33"/><circle cx="355" cy="-37" r="30"/><circle cx="374" cy="-23" r="22"/><circle cx="89" cy="139" r="25"/><circle cx="187" cy="224" r="17"/><circle cx="-14" cy="3" r="19"/><circle cx="370" cy="-11" r="27"/><circle cx="112" cy="67" r="24"/><circle cx="271" cy="159" r="24"/><circle cx="52" cy="72" r="19"/><circle cx="227" cy="203" r="25"/><circle cx="-2" cy="21" r="24"/><circle cx="250" cy="226" r="25"/><circle cx="345" cy="172" r="26"/><circle cx="139" cy="129" r="31"/><circle cx="162" cy="196" r="26"/><circle cx="78" cy="142" r="31"/><circle cx="-6" cy="104" r="26"/><circle cx="140" cy="265" r="33"/><circle cx="86" cy="118" r="19"/><circle cx="280" cy="209" r="28"/><circle cx="10" cy="160" r="17"/><circle cx="29" cy="223" r="18"/><circle cx="4" cy="-6" r="35"/><circle cx="46" cy="-32" r="34"/><circle cx="18" cy="247" r="30"/><circle cx="238" cy="232" r="18"/><circle cx="328" cy="134" r="31"/><circle cx="11" cy="215" r="36"/><circle cx="-11" cy="70" r="28"/><circle cx="357" cy="42" r="21"/><circle cx="80" cy="169" r="32"/></g>
-        <g fill="#2a2913"><circle cx="74" cy="145" r="21"/><circle cx="250" cy="173" r="15"/><circle cx="-34" cy="245" r="19"/><circle cx="186" cy="244" r="24"/><circle cx="267" cy="11" r="27"/><circle cx="377" cy="138" r="29"/><circle cx="282" cy="-18" r="29"/><circle cx="244" cy="62" r="15"/><circle cx="375" cy="121" r="28"/><circle cx="402" cy="94" r="30"/><circle cx="382" cy="-7" r="17"/><circle cx="169" cy="173" r="20"/><circle cx="203" cy="91" r="21"/><circle cx="241" cy="159" r="32"/><circle cx="282" cy="15" r="31"/><circle cx="233" cy="203" r="18"/><circle cx="359" cy="155" r="20"/><circle cx="-10" cy="250" r="34"/><circle cx="2" cy="232" r="22"/><circle cx="32" cy="60" r="29"/><circle cx="379" cy="-25" r="26"/><circle cx="-18" cy="204" r="21"/><circle cx="109" cy="-14" r="26"/><circle cx="-25" cy="27" r="22"/><circle cx="253" cy="13" r="15"/><circle cx="377" cy="67" r="33"/><circle cx="390" cy="88" r="23"/><circle cx="210" cy="179" r="26"/><circle cx="228" cy="171" r="33"/><circle cx="203" cy="107" r="28"/><circle cx="74" cy="62" r="34"/><circle cx="210" cy="146" r="14"/><circle cx="159" cy="157" r="14"/><circle cx="256" cy="175" r="15"/><circle cx="261" cy="119" r="28"/><circle cx="129" cy="200" r="29"/><circle cx="-29" cy="-19" r="28"/><circle cx="422" cy="45" r="23"/><circle cx="244" cy="69" r="21"/><circle cx="110" cy="86" r="26"/><circle cx="104" cy="88" r="29"/><circle cx="-27" cy="154" r="29"/><circle cx="109" cy="36" r="30"/><circle cx="75" cy="24" r="23"/><circle cx="295" cy="-5" r="20"/><circle cx="120" cy="243" r="23"/><circle cx="371" cy="18" r="21"/><circle cx="177" cy="37" r="16"/><circle cx="214" cy="25" r="30"/><circle cx="362" cy="22" r="20"/><circle cx="347" cy="77" r="17"/><circle cx="100" cy="230" r="19"/><circle cx="126" cy="102" r="22"/><circle cx="35" cy="-38" r="33"/><circle cx="405" cy="36" r="29"/><circle cx="209" cy="58" r="21"/><circle cx="69" cy="-17" r="26"/><circle cx="98" cy="235" r="15"/><circle cx="-34" cy="213" r="17"/><circle cx="104" cy="185" r="24"/><circle cx="254" cy="76" r="19"/><circle cx="374" cy="122" r="30"/><circle cx="129" cy="27" r="25"/><circle cx="352" cy="18" r="30"/><circle cx="355" cy="-37" r="27"/><circle cx="374" cy="-23" r="19"/><circle cx="89" cy="139" r="22"/><circle cx="187" cy="224" r="14"/><circle cx="-14" cy="3" r="16"/><circle cx="370" cy="-11" r="24"/><circle cx="112" cy="67" r="21"/><circle cx="271" cy="159" r="21"/><circle cx="52" cy="72" r="16"/><circle cx="227" cy="203" r="22"/><circle cx="-2" cy="21" r="21"/><circle cx="250" cy="226" r="22"/><circle cx="345" cy="172" r="23"/><circle cx="139" cy="129" r="28"/><circle cx="162" cy="196" r="23"/><circle cx="78" cy="142" r="28"/><circle cx="-6" cy="104" r="23"/><circle cx="140" cy="265" r="30"/><circle cx="86" cy="118" r="16"/><circle cx="280" cy="209" r="25"/><circle cx="10" cy="160" r="14"/><circle cx="29" cy="223" r="15"/><circle cx="4" cy="-6" r="32"/><circle cx="46" cy="-32" r="31"/><circle cx="18" cy="247" r="27"/><circle cx="238" cy="232" r="15"/><circle cx="328" cy="134" r="28"/><circle cx="11" cy="215" r="33"/><circle cx="-11" cy="70" r="25"/><circle cx="357" cy="42" r="18"/><circle cx="80" cy="169" r="29"/><path d="M0 0 L300 0 L0 220 Z"/></g>
-        <path d="M-10 250 C 80 230, 170 200, 260 140" stroke="#1b1a0c" stroke-width="9" fill="none"/>
-        <path d="M20 120 C 90 110, 160 80, 230 30" stroke="#1b1a0c" stroke-width="7" fill="none"/>
-        <!-- bokeh -->
-        <g filter="url(#ghBokeh)">
-          <circle cx="510" cy="325" r="11" fill="#ffc24a" opacity=".55"/>
-          <circle cx="580" cy="345" r="13" fill="#ffb03a" opacity=".5"/>
-          <circle cx="618" cy="356" r="10" fill="#ffc24a" opacity=".45"/>
-          <circle cx="890" cy="432" r="14" fill="#ff9a3a" opacity=".35"/>
-        </g>
-      </svg>
-      <div class="gh-photo" aria-hidden="true"></div>
-
-      <!-- =========================================================
-           PHOTO ORBIT. Each <li class="orbit-item"> is one photo.
-           Photo 1 links to about.html#person-1, photo 2 to #person-2, and so on.
-           To add a person, copy a whole <li> ... </li> block, give it the next
-           number, and add a matching bio card on about.html with id="person-N".
-           ========================================================= -->
-      <div class="orbit" data-orbit>
-        <div class="orbit-ring" aria-hidden="true"></div>
-        <div class="orbit-sparks" aria-hidden="true"></div>
-        <ul class="orbit-list" aria-label="Photos. Select one to read a short bio.">
-            <!-- Photo 1: replace the placeholder span with <img src="person1.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-1">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 2: replace the placeholder span with <img src="person2.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-2">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 3: replace the placeholder span with <img src="person3.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-3">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 4: replace the placeholder span with <img src="person4.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-4">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 5: replace the placeholder span with <img src="person5.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-5">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 6: replace the placeholder span with <img src="person6.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-6">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 7: replace the placeholder span with <img src="person7.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-7">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 8: replace the placeholder span with <img src="person8.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-8">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 9: replace the placeholder span with <img src="person9.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-9">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 10: replace the placeholder span with <img src="person10.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-10">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 11: replace the placeholder span with <img src="person11.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-11">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-            <!-- Photo 12: replace the placeholder span with <img src="person12.jpg" alt="Photo of NAME"> and set the name -->
-            <li class="orbit-item">
-              <a class="orbit-card" href="about.html#person-12">
-                <span class="orbit-photo"><span class="orbit-ph" aria-hidden="true"></span></span>
-                <span class="orbit-tip">[TBD name] &middot; Read bio &rarr;</span>
-              </a>
-            </li>
-        </ul>
-        <div class="orbit-controls">
-          <button class="orbit-btn" type="button" data-prev aria-label="Previous photo">&larr;</button>
-          <button class="orbit-btn" type="button" data-pause aria-pressed="false">Pause</button>
-          <button class="orbit-btn" type="button" data-next aria-label="Next photo">&rarr;</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero-intro">
+    <section class="hero">
       <div class="container">
         <p class="eyebrow">Portraits &amp; life stories</p>
-        <h1>Honoring a life, in their own words.</h1>
-        <p class="lead">We visit elderly homes to take portraits and record life-story interviews, so families have photos and footage they will treasure.</p>
-        <div class="ee-btn-row">
+        <h1>Honoring a life, in their own words and their own way.</h1>
+        <p class="lead">A Gift of Memories visits elderly homes to take portraits and record life-story interviews with residents, so their families have photos and footage they will treasure.</p>
+        <p class="mission">&ldquo;Preserve the memory and dignity of the elderly by capturing down-to-earth portraits and life-story interviews that families can treasure.&rdquo;</p>
+        <div class="btn-row">
           <a class="ee-btn ee-btn-primary" href="contact.html">Book a visit</a>
           <a class="ee-btn ee-btn-secondary" href="how-it-works.html">See how it works</a>
         </div>
@@ -231,23 +44,32 @@
       <div class="container narrow">
         <p class="eyebrow">Why this matters</p>
         <h2 id="why-heading">Being remembered the way you wanted</h2>
-        <p class="mission">&ldquo;Preserve the memory and dignity of the elderly by capturing down-to-earth portraits and life-story interviews that families can treasure.&rdquo;</p>
         <p>When someone passes away, families often scramble to find a good photo or any footage at all, and they may not know how their loved one wanted to be remembered.</p>
         <p>A Gift of Memories captures that ahead of time, gently and in the person&rsquo;s own way. Each resident chooses how their portrait looks and tells their story themselves, so it is ready for funeral photos and memorial videos, and to share long before that.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="steps-heading">
-      <div class="container narrow">
-        <p class="eyebrow">How it works</p>
-        <h2 id="steps-heading">Four simple steps</h2>
-        <ol class="steps-mini">
-          <li><span class="n">1</span><span>We visit the elderly home.</span></li>
-          <li><span class="n">2</span><span>Each resident chooses their own background and frame.</span></li>
-          <li><span class="n">3</span><span>We interview them about their life story.</span></li>
-          <li><span class="n">4</span><span>We make a video for them.</span></li>
-        </ol>
-        <a class="ee-btn ee-btn-secondary" href="how-it-works.html">Learn more</a>
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="steps-heading">Four simple steps</h2>
+            <ol class="steps-mini">
+            <li><span class="n">1</span><span>We visit the elderly home.</span></li>
+            <li><span class="n">2</span><span>Each resident chooses their own background and frame.</span></li>
+            <li><span class="n">3</span><span>We interview them about their life story.</span></li>
+            <li><span class="n">4</span><span>We make a video for them.</span></li>
+            </ol>
+            <a class="ee-btn ee-btn-secondary" href="how-it-works.html">Learn more</a>
+          </div>
+          <!-- TODO: replace this placeholder with a real sample portrait (with the resident's permission) -->
+          <div class="media-box" role="img" aria-label="Placeholder for a sample portrait">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+            <strong>Sample portrait</strong>
+            <span class="tbd">[TBD: coming soon]</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -264,7 +86,7 @@
       <div class="container">
         <h2 id="cta-heading">Would you like us to visit?</h2>
         <p>If you run or know an elderly home, or have a loved one who would like a portrait and a life-story video, we would love to hear from you.</p>
-        <div class="ee-btn-row">
+        <div class="btn-row">
           <a class="ee-btn ee-btn-primary" href="contact.html">Book a visit</a>
           <a class="ee-btn ee-btn-secondary" href="mailto:eternalecho456@gmail.com">Email us</a>
         </div>

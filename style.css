@@ -220,7 +220,7 @@ main { display: block; }
 
 /* ---------- Buttons ---------- */
 
-.ee-btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
 .ee-btn {
   display: inline-block;
@@ -458,7 +458,7 @@ main { display: block; }
 .cta .ee-btn-primary:hover { background: var(--cream); color: var(--sage-dark); }
 .cta .ee-btn-secondary { color: #fff; border-color: #fff; }
 .cta .ee-btn-secondary:hover { background: rgba(255,255,255,0.12); color: #fff; }
-.cta .ee-btn-row { justify-content: center; }
+.cta .btn-row { justify-content: center; }
 
 /* ---------- Footer ---------- */
 
@@ -489,126 +489,4 @@ main { display: block; }
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-/* ---------- Home hero: golden-hour scene with photo orbit ---------- */
-
-.memory-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  height: min(56.25vw, 88vh);
-  min-height: 460px;
-  background: #ee8a2c;
-}
-.gh-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
-.gh-photo { /* optional real photo: add hero-bg.jpg to the site */
-  position: absolute; inset: 0; z-index: -2;
-  background: url("hero-bg.jpg") center / cover no-repeat;
-}
-
-.orbit { position: absolute; inset: 0; --card-w: clamp(140px, 20.5vw, 330px); }
-.orbit-ring {
-  position: absolute;
-  left: 0; top: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 10px rgba(255, 240, 200, 0.9), 0 0 24px rgba(255, 210, 140, 0.45);
-  pointer-events: none;
-  z-index: 1;
-}
-.orbit-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.orbit-spark {
-  position: absolute; left: 0; top: 0;
-  width: 6px; height: 6px; margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.95), 0 0 14px 5px rgba(255, 200, 120, 0.6);
-}
-.orbit-list { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.orbit-item {
-  position: absolute;
-  left: 0; top: 0;
-  width: var(--card-w);
-  margin-left: calc(var(--card-w) / -2);
-  margin-top: calc(var(--card-w) * -0.35);
-  will-change: transform, opacity;
-}
-.orbit-card {
-  display: block;
-  position: relative;
-  aspect-ratio: 10 / 7;
-  border-radius: 6px;
-  border: clamp(3px, 0.35vw, 5px) solid #fff;
-  background: #fff;
-  box-shadow: 0 10px 28px rgba(30, 15, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
-  text-decoration: none;
-  color: #fff;
-  transition: box-shadow .2s;
-}
-.orbit-card:hover, .orbit-card:focus-visible {
-  box-shadow: 0 0 0 3px rgba(255, 220, 150, 0.95), 0 14px 34px rgba(30, 15, 0, 0.5);
-}
-.orbit-photo { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; }
-.orbit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.orbit-ph { /* placeholder until a real photo is added */
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 85%, rgba(70, 60, 50, 0.35), transparent 70%),
-    linear-gradient(180deg, #d9b98e 0%, #b88c63 45%, #7d6a52 100%);
-}
-.orbit-ph::after {
-  content: "Photo [TBD]";
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: clamp(0.6rem, 0.9vw, 0.85rem);
-  color: rgba(255, 255, 255, 0.85);
-  letter-spacing: .05em;
-}
-.orbit-tip { /* name + "Read bio" appears on hover / keyboard focus */
-  position: absolute; left: 50%; bottom: calc(100% + 8px);
-  transform: translateX(-50%) translateY(4px);
-  white-space: nowrap;
-  background: rgba(20, 20, 20, 0.78);
-  color: #fff;
-  font-size: 0.8rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s, transform .2s;
-}
-.orbit-card:hover .orbit-tip, .orbit-card:focus-visible .orbit-tip { opacity: 1; transform: translateX(-50%); }
-
-.orbit-controls {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
-  display: flex; gap: 0.5rem; z-index: 300;
-}
-.orbit-btn {
-  font: inherit; font-size: 0.85rem;
-  min-width: 2.6rem; padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(20, 25, 15, 0.35);
-  color: #fff; cursor: pointer;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.orbit-btn:hover { background: rgba(20, 25, 15, 0.55); }
-
-/* Intro under the hero */
-.hero-intro { padding: 3.5rem 0 3rem; text-align: center; }
-.hero-intro h1 { max-width: 16em; margin-left: auto; margin-right: auto; }
-.hero-intro .lead { margin: 0 auto 1.8rem; max-width: 34em; color: var(--ink-soft); font-size: 1.15rem; }
-.hero-intro .ee-btn-row { justify-content: center; }
-
-@media (max-width: 700px) {
-  .memory-hero { height: 480px; min-height: 0; }
-  .orbit { --card-w: 132px; }
-}
-
-/* Bio card highlighted when you arrive from the carousel */
-.bio-card { scroll-margin-top: 6rem; }
-.bio-card:target {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(168, 122, 63, 0.25), var(--shadow);
 }

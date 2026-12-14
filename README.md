@@ -38,21 +38,3 @@ to the `<form>` tag (Netlify Forms, free tier). Or use a form service such as Fo
 2. Upload every file in this folder to it (all files sit at the top level, with no subfolders). Use "Add file → Upload files" and drag them in.
 3. Go to Settings → Pages → Build and deployment. Set Source to "Deploy from a branch", choose Branch `main` and folder `/ (root)`, then click Save.
 4. After about a minute the site is live at `https://YOUR-USERNAME.github.io/a-gift-of-memories/`.
-
-## The photo carousel (home page)
-The spinning photos are in `index.html`, inside `<ul class="carousel-ring">`. Each `<li class="carousel-item">` is one person.
-- **Add a photo:** upload the image to the repository (for example `person1.jpg`). Then replace the
-  `<span class="carousel-photo">...</span>` contents with `<img src="person1.jpg" alt="Photo of NAME">`.
-- **Change the name:** edit `[TBD name]` in that same block.
-- **The bio:** photo 1 links to `about.html#person-1`, photo 2 to `#person-2`, and so on. Write each bio in the matching card on `about.html`.
-- **Add or remove people:** copy or delete a whole `<li class="carousel-item">` block and its matching bio card on `about.html`. The carousel spaces them out automatically.
-
-**Update:** the photo carousel is now the "photo orbit" at the top of the home page (`<ul class="orbit-list">` in `index.html`).
-Each `<li class="orbit-item">` is one photo, linked to bio cards `#person-1` through `#person-8` on `about.html`.
-To add a photo, replace that item's `<span class="orbit-ph">...</span>` with `<img src="person1.jpg" alt="Photo of NAME">`.
-Landscape (sideways) photos look best.
-
-**Update 2:** the home page now opens with a golden-hour scene and 12 photos orbiting a glowing ring
-(photos link to bio cards `#person-1` to `#person-12` on `about.html`).
-- **Real background photo:** add a landscape photo named `hero-bg.jpg` (wide, at least 1600px across) to the repository. It automatically covers the drawn scene.
-- **Photos on the ring:** in `index.html`, replace an item's `<span class="orbit-ph" aria-hidden="true"></span>` with `<img src="person1.jpg" alt="Photo of NAME">`, and replace `[TBD name]` in the line under it.
