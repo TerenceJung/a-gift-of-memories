@@ -6,57 +6,60 @@
   <title>Contact | A Gift of Memories</title>
   <meta name="description" content="Contact A Gift of Memories to book a visit to an elderly home or ask a question.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="4" fill="#4f6f58"/><circle cx="16" cy="16" r="9" fill="none" stroke="#4f6f58" stroke-width="1.6" opacity=".6"/><circle cx="16" cy="16" r="14" fill="none" stroke="#a87a3f" stroke-width="1.4" opacity=".55"/></svg>A Gift of Memories</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
+  <header class="gm-header">
+    <div class="gm-nav-bar">
+      <a class="gm-brand" href="index.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="4.2" fill="#42745c"/><circle cx="16" cy="16" r="9" fill="none" stroke="#42745c" stroke-width="1.8" opacity=".55"/><circle cx="16" cy="16" r="14" fill="none" stroke="#b8715a" stroke-width="1.6" opacity=".6"/></svg><span>A Gift of Memories</span></a>
+      <button class="gm-menu-btn" type="button" aria-expanded="false" aria-controls="gm-nav">Menu</button>
+      <nav class="gm-nav" id="gm-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
-          <li><a href="research.html">Research</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="gm-nav-cta"><a href="contact.html" aria-current="page">Contact us</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-intro">
-      <div class="container">
-        <p class="eyebrow">Contact</p>
-        <h1>Book a visit or say hello</h1>
-        <p>Whether you work at an elderly home, have a loved one who would like a portrait, or just have a question, we would be glad to hear from you.</p>
+    <section class="page-hero">
+      <div class="wrap reveal">
+        <span class="pill-label">Contact</span>
+        <h1>Book a visit or <em>say hello.</em></h1>
+        <p class="lead">Whether you work at an elderly home, have a loved one who would like a portrait, or just have a question, we would be glad to hear from you.</p>
       </div>
     </section>
 
     <section class="section" style="padding-top:1rem">
-      <div class="container">
-        <div class="grid grid-2" style="align-items:start">
-          <div>
-            <div class="card" style="margin-bottom:1.25rem">
-              <h2 style="font-size:1.3rem">Email</h2>
-              <p><a href="mailto:eternalecho456@gmail.com" style="font-size:1.15rem">eternalecho456@gmail.com</a></p>
+      <div class="wrap">
+        <div class="bento">
+          <div class="span-2" style="display:grid;gap:1.1rem;align-content:start">
+            <div class="tile tile-sage reveal">
+              <span class="tile-label">Email</span>
+              <p><a href="mailto:eternalecho456@gmail.com" style="font-weight:600;word-break:break-all">eternalecho456@gmail.com</a></p>
             </div>
-            <div class="card" style="margin-bottom:1.25rem">
-              <h2 style="font-size:1.3rem">Instagram</h2>
+            <div class="tile reveal">
+              <span class="tile-label">Instagram</span>
               <!-- TODO: add your Instagram handle and link -->
               <p><span class="tbd">[TBD handle]</span></p>
             </div>
-            <div class="card">
-              <h2 style="font-size:1.3rem">Where we visit</h2>
+            <div class="tile tile-clay reveal">
+              <span class="tile-label">Where we visit</span>
               <!-- TODO: list the homes / areas you serve -->
               <p><span class="tbd">[TBD: locations we serve]</span></p>
             </div>
           </div>
 
-          <div class="card">
-            <h2 style="font-size:1.3rem">Send us a message</h2>
+          <div class="tile span-4 reveal">
+            <h2 style="font-size:1.8rem">Send us a message</h2>
             <form class="form" id="contact-form" action="mailto:eternalecho456@gmail.com" method="post" enctype="text/plain">
               <div>
                 <label for="name">Your name</label>
@@ -83,7 +86,7 @@
                 <label for="message">Message</label>
                 <textarea id="message" name="message" required></textarea>
               </div>
-              <button class="btn btn-primary" type="submit">Open in my email app</button>
+              <div><button class="gm-btn gm-btn-fill" type="submit">Open in my email app</button></div>
               <p class="form-note">This form opens your own email app with your message filled in, ready to send. This website does not store anything you type.</p>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
@@ -93,15 +96,16 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
+  <footer class="gm-footer">
+    <div class="wrap">
+      <p class="footer-big">Every life is a story <em>worth keeping.</em></p>
       <div class="footer-grid">
         <div>
           <h2>A Gift of Memories</h2>
           <p>Preserving the memory and dignity of the elderly through down-to-earth portraits and life-story interviews that families can treasure.</p>
         </div>
         <div>
-          <h2>Pages</h2>
+          <h2>Explore</h2>
           <ul>
             <li><a href="how-it-works.html">How It Works</a></li>
             <li><a href="research.html">Research</a></li>
@@ -113,12 +117,12 @@
           <h2>Get in touch</h2>
           <ul>
             <li><a href="mailto:eternalecho456@gmail.com">eternalecho456@gmail.com</a></li>
-            <!-- TODO: replace with your Instagram handle and link, e.g. <a href="https://www.instagram.com/yourhandle/">@yourhandle</a> -->
+            <!-- TODO: replace with your Instagram link, e.g. <a href="https://www.instagram.com/yourhandle/">@yourhandle</a> -->
             <li>Instagram: <span class="tbd">[TBD handle]</span></li>
           </ul>
         </div>
       </div>
-      <p class="footer-bottom">&copy; <span id="year">2026</span> A Gift of Memories</p>
+      <p class="footer-bottom">&copy; 2026 A Gift of Memories</p>
     </div>
   </footer>
   <script src="main.js"></script>
