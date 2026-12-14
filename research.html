@@ -1,125 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | A Gift of Memories</title>
-  <meta name="description" content="Debate-style research posts from A Gift of Memories on death, mourning, grieving, regrets, and living a life well-lived.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — A Gift of Memories</title>
+<meta name="description" content="Debate-style research posts from A Gift of Memories about death, mourning, grieving, living a life well-lived and regrets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 29'%3E%3Crect x='1' y='1' width='20' height='27' rx='4' fill='%23f6cfb6' stroke='%232a2420' stroke-width='1.6'/%3E%3Cpath d='M6.5 22V12.5a4.5 4.5 0 0 1 9 0V22Z' fill='none' stroke='%232a2420' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="4" fill="#4f6f58"/><circle cx="16" cy="16" r="9" fill="none" stroke="#4f6f58" stroke-width="1.6" opacity=".6"/><circle cx="16" cy="16" r="14" fill="none" stroke="#a87a3f" stroke-width="1.4" opacity=".55"/></svg>A Gift of Memories</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a href="index.html" class="logo" aria-label="A Gift of Memories, home"><svg viewBox="0 0 22 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="20" height="27" rx="4"/><path d="M6.5 22V12.5a4.5 4.5 0 0 1 9 0V22Z"/></svg><span>A Gift of Memories</span></a>
+  <nav class="links glass" id="site-links" aria-label="Main">
+    <a href="index.html" class="link">Home</a>
+    <a href="how-it-works.html" class="link">How It Works</a>
+    <a href="research.html" class="link" aria-current="page">Research</a>
+    <a href="about.html" class="link">About</a>
+    <a href="contact.html" class="link">Contact</a>
+    <a href="contact.html" class="link nav-cta mobile-only">Book a visit</a>
+  </nav>
+  <a href="contact.html" class="nav-cta">Book a visit</a>
+  <button class="menu-btn glass" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+</header>
+
+<main id="main">
+  <section class="page-hero intro">
+    <div class="scene" aria-hidden="true"><div class="sky"></div></div>
+    <div class="portal" aria-hidden="true">
+      <div class="portrait">
+        <div class="frame-glass"></div>
+        <div class="frame-fill"></div>
+        <svg class="frame-mark" viewBox="0 0 22 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="20" height="27" rx="4"/><path d="M6.5 22V12.5a4.5 4.5 0 0 1 9 0V22Z"/></svg>
+        
+      </div>
+    </div>
+    <div class="page-hero-copy">
+      <p class="badge"><span class="square" aria-hidden="true"></span><span>Research</span></p>
+      <h1 class="display" aria-label="Talking about death, gently"><span class="line" aria-hidden="true"><span class="word" style="--i:0">Talking</span> <span class="word" style="--i:1">about</span></span><span class="line" aria-hidden="true"><span class="word" style="--i:2">death,</span> <span class="word" style="--i:3">gently</span></span></h1>
+      <p class="lead">We publish informational, debate-style research posts on Instagram about death, mourning, grieving, living a life well-lived, regrets and related topics.</p>
+      
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="format-title">
+    <div class="inner">
+      <div class="section-head">
+        <h2 id="format-title" class="h2">How each post is built</h2>
+      </div>
+      <ul class="format">
+        <li><strong>Background</strong>The issue and why it matters.</li>
+        <li><strong>5 pros</strong>The strongest arguments for.</li>
+        <li><strong>5 cons</strong>The strongest arguments against.</li>
+        <li><strong>Sources</strong>Credible US-based sources, no more than 5 years old.</li>
+      </ul>
+      <ul class="topics more-link" aria-label="Topics">
+        <li>Death</li><li>Mourning</li><li>Grieving</li><li>Living a life well-lived</li><li>Regrets</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="posts-title">
+    <div class="inner">
+      <div class="section-head">
+        <h2 id="posts-title" class="h2">Posts</h2>
+      </div>
+      <div class="posts">
+        <!-- ===== POST: Ashes or Earth? =====
+           TO ADD A NEW POST: copy everything from <article class="post"> down to its </article>,
+           paste it right below this one, and change the title, author, summary and link. -->
+        <article class="post">
+          <div class="post-cover">
+            <p class="badge"><span class="square" aria-hidden="true"></span><span>Research post</span></p>
+            <h3 class="h2">Ashes or Earth?</h3>
+          </div>
+          <div class="post-body">
+            <p class="post-meta">By T. Jung</p>
+            <p>Should cremation replace traditional burial as society’s default? Weighs cost, land use, mobility and place, grief timing and the public burden of perpetual cemetery care against the reasons cremation doesn’t suit everyone, including some religious customs.</p>
+            <div class="buttons">
+              <!-- TBD: put the Instagram post link in href="..." and delete the yellow TBD label -->
+              <a href="#" class="button outline">Read on Instagram</a>
+              <span class="tbd">[TBD: Instagram post link]</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== Paste new posts above this line. You can delete this "more on the way" card whenever you like. ===== -->
+        <div class="post empty">
+          <h3 class="h3">More posts on the way</h3>
+          <p class="muted">Follow us on Instagram to see new posts: <span class="tbd">[TBD: Instagram handle]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="inner">
+      <h2 id="cta-title" class="h2">Have a topic in mind?</h2>
+      <p class="lead">We’d love to hear what you think we should research next. Email us at <a href="mailto:eternalecho456@gmail.com">eternalecho456@gmail.com</a>.</p>
+      <div class="buttons">
+        <a href="contact.html" class="button solid">Contact us</a>
+        <a href="mailto:eternalecho456@gmail.com" class="button light">Email us</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="stack">
+        <a href="index.html" class="logo"><svg viewBox="0 0 22 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="20" height="27" rx="4"/><path d="M6.5 22V12.5a4.5 4.5 0 0 1 9 0V22Z"/></svg><span>A Gift of Memories</span></a>
+        <p class="muted">Preserve the memory and dignity of the elderly by capturing down-to-earth portraits and life-story interviews that families can treasure.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="how-it-works.html">How It Works</a></li>
-          <li><a href="research.html" aria-current="page">Research</a></li>
+          <li><a href="research.html">Research</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
-      </nav>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="mailto:eternalecho456@gmail.com">eternalecho456@gmail.com</a></li>
+          <!-- TBD: replace with your Instagram handle and link, e.g. <a href="https://www.instagram.com/yourhandle/">@yourhandle</a> -->
+          <li>Instagram: <span class="tbd">[TBD: Instagram handle]</span></li>
+        </ul>
+      </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="page-intro">
-      <div class="container">
-        <p class="eyebrow">Research &amp; education</p>
-        <h1>Research posts</h1>
-        <p>We publish informational, debate-style posts about death, mourning, grieving, living a life well-lived, regrets, and related topics. They are currently shared on Instagram.</p>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:1rem" aria-labelledby="format-heading">
-      <div class="container">
-        <div class="card" style="margin-bottom:2rem">
-          <h2 id="format-heading" style="font-size:1.3rem">How each post is built</h2>
-          <ul class="check-list">
-            <li>Background on the issue</li>
-            <li>5 pros and 5 cons</li>
-            <li>Credible U.S.-based sources, no more than 5 years old</li>
-          </ul>
-        </div>
-
-        <h2>All posts</h2>
-        <div class="grid grid-2">
-
-          <!-- =========================================================
-               POST CARD. To add a new post, copy everything from
-               <article ...> to </article> and paste it right below
-               this comment (newest first). Then change the title,
-               author, summary, tags, and Instagram link.
-               ========================================================= -->
-
-          <article class="post-card">
-            <div class="post-top">Debate &middot; Burial &amp; cremation</div>
-            <div class="post-body">
-              <h3>Ashes or Earth?</h3>
-              <p class="byline">By T. Jung</p>
-              <p class="summary">Should cremation replace traditional burial as society&rsquo;s default? We weigh cost, land use, mobility, grief timing, and long-term cemetery care against concerns such as religious customs that do not fit cremation.</p>
-              <ul class="tag-list" aria-label="Topics">
-                <li>Cost</li><li>Land use</li><li>Grief</li><li>Religious customs</li>
-              </ul>
-              <!-- TODO: replace # with the Instagram post link and delete the [TBD] tag -->
-              <p class="post-link"><a class="ee-btn ee-btn-secondary" href="#">Read on Instagram</a> <span class="tbd">[TBD link]</span></p>
-            </div>
-          </article>
-
-          <!-- Placeholder card: delete this once you have a second post -->
-          <article class="post-card coming-soon">
-            <div class="post-top">Coming soon</div>
-            <div class="post-body">
-              <h3>More posts on the way</h3>
-              <p class="summary">New research posts will appear here as they are published.</p>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container narrow">
-        <h2>Follow along</h2>
-        <!-- TODO: add your Instagram handle and link -->
-        <p>See new posts as they come out on Instagram: <span class="tbd">[TBD handle]</span></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h2>A Gift of Memories</h2>
-          <p>Preserving the memory and dignity of the elderly through down-to-earth portraits and life-story interviews that families can treasure.</p>
-        </div>
-        <div>
-          <h2>Pages</h2>
-          <ul>
-            <li><a href="how-it-works.html">How It Works</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Get in touch</h2>
-          <ul>
-            <li><a href="mailto:eternalecho456@gmail.com">eternalecho456@gmail.com</a></li>
-            <!-- TODO: replace with your Instagram handle and link, e.g. <a href="https://www.instagram.com/yourhandle/">@yourhandle</a> -->
-            <li>Instagram: <span class="tbd">[TBD handle]</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-bottom">&copy; <span id="year">2026</span> A Gift of Memories</p>
-    </div>
-  </footer>
-  <script src="main.js"></script>
+    <p class="footer-note">A Gift of Memories</p>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
