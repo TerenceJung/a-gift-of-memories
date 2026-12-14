@@ -1,0 +1,40 @@
+# Eternal Echo website
+
+A plain static site (HTML, CSS and a little JavaScript). There's no build step, so just open `index.html` in a browser to view it.
+
+## Files
+- `index.html`: Home
+- `how-it-works.html`: the 4 steps, sample placeholders, locations and cost
+- `research.html`: research post cards
+- `about.html`: mission and team
+- `contact.html`: email link and contact form
+- `css/style.css`: all styling (the colors are at the top)
+- `js/main.js`: mobile menu and contact form
+
+## Filling in placeholders
+Search all files for `TBD`. Every placeholder is marked `[TBD ...]` and has an HTML `<!-- TODO -->` comment next to it.
+Your Instagram handle appears in the footer of all 5 pages and also on the Research and Contact pages.
+
+## Adding a research post
+In `research.html`, copy one whole `<article class="post-card"> ... </article>` block,
+paste it right below the "POST CARD" comment, and edit the title, author, summary, tags and link.
+Delete the "Coming soon" card once you have a second post.
+
+## The contact form
+There's no server. Pressing the button opens the visitor's own email app with the message already filled in
+and addressed to eternalecho456@gmail.com.
+If you later want messages to arrive without opening an email app, host on Netlify and add `data-netlify="true"`
+to the `<form>` tag (Netlify Forms, free tier). Or use a form service such as Formspree.
+
+## Deploying for free
+
+### Option A: Netlify Drop (fastest, about 1 minute)
+1. Go to https://app.netlify.com/drop and sign in.
+2. Drag the whole `eternal-echo` folder onto the page.
+3. You get a live link right away. You can rename it under Site settings → Change site name.
+
+### Option B: GitHub Pages
+1. Create a new public repository on GitHub, for example `eternal-echo`.
+2. Upload every file in this folder to it, keeping the `css` and `js` folders. Use "Add file → Upload files" and drag them in.
+3. Go to Settings → Pages → Build and deployment. Set Source to "Deploy from a branch", choose Branch `main` and folder `/ (root)`, then click Save.
+4. After about a minute the site is live at `https://YOUR-USERNAME.github.io/eternal-echo/`.

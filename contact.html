@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Eternal Echo</title>
+  <meta name="description" content="Contact Eternal Echo to book a visit to an elderly home or ask a question.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="4" fill="#4f6f58"/><circle cx="16" cy="16" r="9" fill="none" stroke="#4f6f58" stroke-width="1.6" opacity=".6"/><circle cx="16" cy="16" r="14" fill="none" stroke="#a87a3f" stroke-width="1.4" opacity=".55"/></svg>Eternal Echo</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Book a visit or say hello</h1>
+        <p>Whether you work at an elderly home, have a loved one who would like a portrait, or just have a question, we would be glad to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:start">
+          <div>
+            <div class="card" style="margin-bottom:1.25rem">
+              <h2 style="font-size:1.3rem">Email</h2>
+              <p><a href="mailto:eternalecho456@gmail.com" style="font-size:1.15rem">eternalecho456@gmail.com</a></p>
+            </div>
+            <div class="card" style="margin-bottom:1.25rem">
+              <h2 style="font-size:1.3rem">Instagram</h2>
+              <!-- TODO: add your Instagram handle and link -->
+              <p><span class="tbd">[TBD handle]</span></p>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.3rem">Where we visit</h2>
+              <!-- TODO: list the homes / areas you serve -->
+              <p><span class="tbd">[TBD: locations we serve]</span></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.3rem">Send us a message</h2>
+            <form class="form" id="contact-form" action="mailto:eternalecho456@gmail.com" method="post" enctype="text/plain">
+              <div>
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="email">Your email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label for="phone">Phone <span class="hint">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div>
+                <label for="topic">What is this about?</label>
+                <select id="topic" name="topic">
+                  <option>Booking a visit</option>
+                  <option>A portrait for a loved one</option>
+                  <option>Research posts</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Open in my email app</button>
+              <p class="form-note">This form opens your own email app with your message filled in, ready to send. This website does not store anything you type.</p>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Eternal Echo</h2>
+          <p>Preserving the memory and dignity of the elderly through down-to-earth portraits and life-story interviews that families can treasure.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="mailto:eternalecho456@gmail.com">eternalecho456@gmail.com</a></li>
+            <!-- TODO: replace with your Instagram handle and link, e.g. <a href="https://www.instagram.com/yourhandle/">@yourhandle</a> -->
+            <li>Instagram: <span class="tbd">[TBD handle]</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; <span id="year">2026</span> Eternal Echo</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
