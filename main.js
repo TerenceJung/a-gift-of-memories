@@ -1,48 +1,33 @@
-// A Gift of Memories — small helpers. The site still works without this file;
-// it adds the mobile menu, the fade-in on scroll, and the contact form behavior.
+// A Gift of Memories — small helpers. The site works without this file;
+// it only adds the mobile menu button and the contact form behavior.
 
 document.documentElement.classList.add('js');
 
-// ----- Mobile menu -----
+// ----- Mobile menu toggle -----
 (function () {
-  var btn = document.querySelector('.gm-menu-btn');
-  var nav = document.getElementById('gm-nav');
-  if (!btn || !nav) return;
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
 
-  function setOpen(open) {
-    nav.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Close' : 'Menu';
-  }
-  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+      toggle.focus();
+    }
   });
 })();
 
-// ----- Fade-in on scroll -----
-(function () {
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  items.forEach(function (el) { io.observe(el); });
-
-  // Safety net: never leave anything hidden for long.
-  setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 4000);
-})();
-
 // ----- Contact form (no server needed) -----
-// Opens the visitor's email app with the message filled in. Nothing is stored by this site.
+// Builds an email from the form fields and opens the visitor's email app,
+// addressed to A Gift of Memories. Nothing is stored or sent by this website itself.
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -53,23 +38,30 @@ document.documentElement.classList.add('js');
     e.preventDefault();
     if (!form.reportValidity()) return;
 
-    var f = form.elements;
-    var name = f['name'].value.trim();
-    var subject = 'A Gift of Memories: ' + f['topic'].value + (name ? ' (from ' + name + ')' : '');
+    var name = form.elements['name'].value.trim();
+    var email = form.elements['email'].value.trim();
+    var phone = form.elements['phone'].value.trim();
+    var topic = form.elements['topic'].value;
+    var message = form.elements['message'].value.trim();
+
+    var subject = 'A Gift of Memories: ' + topic + (name ? ' (from ' + name + ')' : '');
     var body =
       'Name: ' + name + '\n' +
-      'Email: ' + f['email'].value.trim() + '\n' +
-      (f['phone'].value.trim() ? 'Phone: ' + f['phone'].value.trim() + '\n' : '') +
-      'Topic: ' + f['topic'].value + '\n\n' +
-      f['message'].value.trim() + '\n';
+      'Email: ' + email + '\n' +
+      (phone ? 'Phone: ' + phone + '\n' : '') +
+      'Topic: ' + topic + '\n\n' +
+      message + '\n';
 
-    window.location.href = 'mailto:' + TO +
+    var url = 'mailto:' + TO +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
 
+    window.location.href = url;
+
     var status = document.getElementById('form-status');
     if (status) {
-      status.textContent = 'Your email app should open with your message ready to send. ' +
+      status.textContent =
+        'Your email app should open with your message ready to send. ' +
         'If it does not, please email us directly at ' + TO + '.';
     }
   });
