@@ -43,5 +43,5 @@ to the `<form>` tag (Netlify Forms, free tier). Or use a form service such as Fo
 The Research page has a "Take our survey" section with your Google Form built in, plus a button that
 opens it in a new tab. To change the form, replace the two `docs.google.com/forms/...` links in
 `research.html`: the button uses the link ending in `/viewform`, the embedded box the one ending in
-`/viewform?embedded=true`. If the box is too short or too tall for your form, change `height: 900px`
-under "Embedded Google Form survey" in `style.css`.
+`/viewform?embedded=true`. If the box is too short or too tall for your form, change both `1300` numbers on the `<iframe>` line
+in `research.html` (phones use the `1600px` value in `style.css`).
