@@ -1,4 +1,4 @@
-// Eternal Echo — small helpers. The site works without this file;
+// A Gift of Memories — small helpers. The site works without this file;
 // it only adds the mobile menu button and the contact form behavior.
 
 document.documentElement.classList.add('js');
@@ -27,7 +27,7 @@ document.documentElement.classList.add('js');
 
 // ----- Contact form (no server needed) -----
 // Builds an email from the form fields and opens the visitor's email app,
-// addressed to Eternal Echo. Nothing is stored or sent by this website itself.
+// addressed to A Gift of Memories. Nothing is stored or sent by this website itself.
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -44,7 +44,7 @@ document.documentElement.classList.add('js');
     var topic = form.elements['topic'].value;
     var message = form.elements['message'].value.trim();
 
-    var subject = 'Eternal Echo: ' + topic + (name ? ' (from ' + name + ')' : '');
+    var subject = 'A Gift of Memories: ' + topic + (name ? ' (from ' + name + ')' : '');
     var body =
       'Name: ' + name + '\n' +
       'Email: ' + email + '\n' +
