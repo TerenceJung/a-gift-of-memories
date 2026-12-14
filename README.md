@@ -46,3 +46,8 @@ The spinning photos are in `index.html`, inside `<ul class="carousel-ring">`. Ea
 - **Change the name:** edit `[TBD name]` in that same block.
 - **The bio:** photo 1 links to `about.html#person-1`, photo 2 to `#person-2`, and so on. Write each bio in the matching card on `about.html`.
 - **Add or remove people:** copy or delete a whole `<li class="carousel-item">` block and its matching bio card on `about.html`. The carousel spaces them out automatically.
+
+**Update:** the photo carousel is now the "photo orbit" at the top of the home page (`<ul class="orbit-list">` in `index.html`).
+Each `<li class="orbit-item">` is one photo, linked to bio cards `#person-1` through `#person-8` on `about.html`.
+To add a photo, replace that item's `<span class="orbit-ph">...</span>` with `<img src="person1.jpg" alt="Photo of NAME">`.
+Landscape (sideways) photos look best.

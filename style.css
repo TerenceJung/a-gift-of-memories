@@ -491,85 +491,175 @@ main { display: block; }
   white-space: nowrap;
 }
 
-/* ---------- Spinning photo carousel (home page) ---------- */
+/* ---------- Home hero: photo orbit over a dusk landscape ---------- */
 
-.carousel { margin-top: 2rem; }
-.carousel-stage {
-  --card-w: 200px;
+.memory-hero {
   position: relative;
-  height: 360px;
   overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  padding: 3.5rem 0 3rem;
+  background: #15172a;
 }
-.carousel-ring {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: absolute;
-  inset: 0;
+.mh-sky {
+  position: absolute; inset: 0; z-index: -5;
+  background: linear-gradient(180deg,
+    #141729 0%, #222543 26%, #43395a 44%, #87566a 56%, #d0866e 63%, #e9a874 66%, #2a2c43 66.2%, #1a1c30 100%);
 }
-.carousel-item {
+.mh-stars {
+  position: absolute; left: 0; right: 0; top: 0; height: 45%; z-index: -4; opacity: .7;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 19% 32%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 31% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 44% 26%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 58% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 67% 35%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 78% 16%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 30%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 94% 8%, #fff, transparent);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+.mh-sun {
+  position: absolute; z-index: -3;
+  left: 50%; top: 66%;
+  width: 900px; height: 420px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(255, 190, 130, 0.55), rgba(232, 140, 110, 0.18) 35%, transparent 65%);
+}
+.mh-hills {
+  position: absolute; z-index: -2;
+  left: 0; right: 0; top: 52%;
+  width: 100%; height: 15%;
+}
+.mh-lake {
+  position: absolute; z-index: -2;
+  left: 0; right: 0; top: 66.5%; bottom: 0;
+  background:
+    radial-gradient(ellipse 22% 55% at 50% 0%, rgba(240, 160, 110, 0.35), transparent 70%),
+    linear-gradient(180deg, #23253b, #14162a);
+}
+.mh-lake::after { /* faint ripple lines */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 11px);
+}
+
+.mh-content { text-align: center; position: relative; z-index: 2; }
+.mh-eyebrow {
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #f2c9a4; margin-bottom: 0.7rem;
+}
+.memory-hero h1 {
+  color: #fff;
+  max-width: 18em;
+  margin: 0 auto 0.6rem;
+  text-shadow: 0 2px 20px rgba(10, 10, 30, 0.45);
+}
+.mh-lead {
+  color: #e3dde8;
+  font-size: 1.1rem;
+  max-width: 36em;
+  margin: 0 auto;
+}
+
+/* The orbit */
+.orbit { position: relative; z-index: 1; }
+.orbit-stage {
+  --card-w: 300px;
+  position: relative;
+  height: 470px;
+}
+.orbit-ring {
   position: absolute;
-  top: 30px;
-  left: 50%;
+  left: 50%; top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 180, 0.45);
+  box-shadow: 0 0 12px rgba(255, 190, 140, 0.35), inset 0 0 12px rgba(255, 190, 140, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.orbit-sparks { position: absolute; inset: 0; pointer-events: none; }
+.orbit-spark {
+  position: absolute; left: 0; top: 0;
+  width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #ffe3c4;
+  box-shadow: 0 0 8px 3px rgba(255, 190, 130, 0.75);
+}
+.orbit-list { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.orbit-item {
+  position: absolute;
+  left: 50%; top: 50%;
   width: var(--card-w);
-  height: 300px;
   margin-left: calc(var(--card-w) / -2);
+  margin-top: calc(var(--card-w) * -0.375);
   will-change: transform, opacity;
 }
-.carousel-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card, 14px);
-  box-shadow: 0 10px 28px rgba(60, 45, 30, 0.14);
-  padding: 0.6rem 0.6rem 0.9rem;
-  text-decoration: none;
-  color: var(--ink);
-  text-align: center;
-  transition: box-shadow 0.2s, border-color 0.2s;
-}
-.carousel-card:hover, .carousel-card:focus-visible {
-  border-color: var(--sage);
-  box-shadow: 0 14px 34px rgba(60, 45, 30, 0.22);
-  color: var(--ink);
-}
-.carousel-photo {
-  flex: 1;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--sand), var(--sage-light));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
+.orbit-card {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
   overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(5, 6, 20, 0.55), 0 0 0 1px rgba(255, 220, 190, 0.15);
+  text-decoration: none;
+  color: #fff;
+  background: #2a2c43;
+  transition: border-color .2s, box-shadow .2s;
 }
-.carousel-photo img { width: 100%; height: 100%; object-fit: cover; }
-.carousel-photo svg { opacity: 0.55; }
-.carousel-name { font-family: var(--serif); font-size: 1.05rem; margin-top: 0.6rem; }
-.carousel-more { font-size: 0.85rem; color: var(--sage-dark); font-weight: 600; }
+.orbit-card:hover, .orbit-card:focus-visible {
+  border-color: #ffd9b8;
+  box-shadow: 0 18px 44px rgba(5, 6, 20, 0.6), 0 0 22px rgba(255, 190, 140, 0.55);
+  color: #fff;
+}
+.orbit-photo { position: absolute; inset: 0; }
+.orbit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.orbit-ph { /* placeholder until a real photo is added */
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+  font-size: 0.8rem; color: rgba(255,255,255,0.8);
+  background:
+    radial-gradient(circle at 70% 25%, rgba(255, 200, 150, 0.45), transparent 55%),
+    linear-gradient(160deg, #5b4f6e, #33344f 60%, #2a2c43);
+}
+.orbit-ph svg { opacity: .7; }
+.orbit-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.6rem 0.8rem 0.55rem;
+  background: linear-gradient(transparent, rgba(10, 10, 25, 0.78));
+  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+  font-size: 0.8rem;
+}
+.orbit-name { font-family: var(--serif); font-size: 0.98rem; }
+.orbit-more { color: #ffd9b8; font-weight: 600; white-space: nowrap; }
 
-.carousel-controls { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
-.carousel-btn {
-  font: inherit;
-  font-size: 1rem;
-  min-width: 3rem;
-  padding: 0.55rem 1.1rem;
+.orbit-controls { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.2rem; position: relative; z-index: 2; }
+.orbit-btn {
+  font: inherit; font-size: 0.95rem;
+  min-width: 3rem; padding: 0.5rem 1.1rem;
   border-radius: 999px;
-  border: 2px solid var(--sage);
-  background: var(--paper);
-  color: var(--sage-dark);
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.carousel-btn:hover { background: var(--sage-light); }
+.orbit-btn:hover { background: rgba(255, 255, 255, 0.18); }
 
-@media (max-width: 600px) {
-  .carousel-stage { --card-w: 160px; height: 300px; }
-  .carousel-item { height: 250px; top: 25px; }
+.mh-actions { position: relative; z-index: 2; margin-top: 2rem; }
+.mh-actions .ee-btn-row { justify-content: center; }
+.mh-btn-primary { background: #fff; color: var(--sage-dark); border-color: #fff; }
+.mh-btn-primary:hover { background: #f6ede2; border-color: #f6ede2; color: var(--sage-dark); }
+.mh-btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.75); }
+.mh-btn-ghost:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+@media (max-width: 700px) {
+  .memory-hero { padding-top: 2.5rem; }
+  .orbit-stage { --card-w: 150px; height: 290px; }
+  .orbit-caption { padding: 1.2rem 0.5rem 0.4rem; }
+  .orbit-more { display: none; }
+  .orbit-name { font-size: 0.85rem; }
 }
 
 /* Bio card highlighted when you arrive from the carousel */

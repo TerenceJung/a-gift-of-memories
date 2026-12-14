@@ -25,41 +25,67 @@ document.documentElement.classList.add('js');
   });
 })();
 
-// ----- Spinning photo carousel (home page) -----
-// Spins slowly on its own. Pauses on hover, on keyboard focus, or with the Pause button.
-// Clicking a photo opens that person's bio on the About page.
+// ----- Photo orbit (home page hero) -----
+// Photos circle slowly around a glowing ring. Pauses on hover, on keyboard focus,
+// or with the Pause button. Clicking a photo opens that person's bio on the About page.
 (function () {
-  var root = document.querySelector('[data-carousel]');
+  var root = document.querySelector('[data-orbit]');
   if (!root) return;
 
-  var stage = root.querySelector('.carousel-stage');
-  var ring = root.querySelector('.carousel-ring');
-  var items = ring.querySelectorAll('.carousel-item');
+  var stage = root.querySelector('.orbit-stage');
+  var ring = root.querySelector('.orbit-ring');
+  var sparksBox = root.querySelector('.orbit-sparks');
+  var items = root.querySelectorAll('.orbit-item');
   var n = items.length;
   if (!n) return;
 
   var step = 360 / n;
-  var angle = 0;          // current rotation
-  var target = null;      // where the buttons are steering to (null = free spin)
+  var angle = 0, target = null;
   var hovering = false, focused = false, paused = false;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pauseBtn = root.querySelector('[data-pause]');
 
-  // Lay the photos out on an imaginary turning ring. Photos in front are big and
-  // bright; photos in back are smaller and faded. Every photo always faces you.
-  function draw() {
-    var w = stage.clientWidth;
+  // little glowing dots that travel along the ring
+  var sparks = [];
+  for (var k = 0; k < 4; k++) {
+    var d = document.createElement('span');
+    d.className = 'orbit-spark';
+    sparksBox.appendChild(d);
+    sparks.push({ el: d, offset: k * 90 + 20 });
+  }
+
+  function geometry() {
+    var w = stage.clientWidth, h = stage.clientHeight;
     var cardW = items[0].offsetWidth;
-    var rx = Math.min(w / 2 - cardW / 2 - 8, 430);   // how wide the ring is
+    var rx = w < 700 ? w / 2 - cardW * 0.42 : Math.min(w / 2 - cardW * 0.3, 600);
+    var ry = Math.max(h * 0.2, rx * 0.2);
+    return { rx: rx, ry: ry, cx: w / 2, cy: h / 2 };
+  }
+
+  function draw() {
+    var g = geometry();
+    ring.style.width = (g.rx * 2) + 'px';
+    ring.style.height = (g.ry * 2) + 'px';
+
     for (var i = 0; i < n; i++) {
-      var theta = (angle + i * step) * Math.PI / 180;
-      var depth = (Math.cos(theta) + 1) / 2;          // 1 = front, 0 = back
-      var x = Math.sin(theta) * rx;
-      var scale = 0.55 + 0.45 * depth;
-      items[i].style.transform = 'translateX(' + x.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
-      items[i].style.opacity = (0.35 + 0.65 * depth).toFixed(3);
-      items[i].style.zIndex = Math.round(depth * 100);
-      items[i].style.filter = depth < 0.5 ? 'blur(' + ((0.5 - depth) * 3).toFixed(2) + 'px)' : 'none';
+      var t = (angle + i * step) * Math.PI / 180;
+      var depth = (Math.cos(t) + 1) / 2;            // 1 = front, 0 = back
+      var x = Math.sin(t) * g.rx;
+      var y = Math.cos(t) * g.ry;
+      var scale = 0.38 + 0.62 * depth;
+      var turn = -Math.sin(t) * 32;                   // side photos angle away
+      items[i].style.transform =
+        'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) perspective(900px) rotateY(' + turn.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+      items[i].style.opacity = (0.3 + 0.7 * depth).toFixed(3);
+      items[i].style.zIndex = 10 + Math.round(depth * 100);
+      items[i].style.filter = depth < 0.55 ? 'blur(' + ((0.55 - depth) * 3.2).toFixed(2) + 'px) brightness(' + (0.7 + 0.5 * depth).toFixed(2) + ')' : 'none';
+    }
+
+    for (var s = 0; s < sparks.length; s++) {
+      var a = (angle * 2.2 + sparks[s].offset) * Math.PI / 180;
+      var sd = (Math.cos(a) + 1) / 2;
+      sparks[s].el.style.transform = 'translate(' + (g.cx + Math.sin(a) * g.rx).toFixed(1) + 'px,' + (g.cy + Math.cos(a) * g.ry).toFixed(1) + 'px)';
+      sparks[s].el.style.opacity = (0.25 + 0.75 * sd).toFixed(2);
     }
   }
 
@@ -68,22 +94,16 @@ document.documentElement.classList.add('js');
     pauseBtn.textContent = p ? 'Play' : 'Pause';
     pauseBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
   }
-
-  // Rotate so a given photo faces the front
   function goTo(index) {
     var want = -index * step;
-    // pick the nearest equivalent angle so it turns the short way
     var diff = ((want - angle) % 360 + 540) % 360 - 180;
     target = angle + diff;
   }
-  function frontIndex() {
-    return ((Math.round(-angle / step) % n) + n) % n;
-  }
+  function frontIndex() { return ((Math.round(-angle / step) % n) + n) % n; }
 
   root.querySelector('[data-next]').addEventListener('click', function () { goTo(frontIndex() + 1); });
   root.querySelector('[data-prev]').addEventListener('click', function () { goTo(frontIndex() - 1); });
   pauseBtn.addEventListener('click', function () { setPaused(!paused); });
-
   stage.addEventListener('mouseenter', function () { hovering = true; });
   stage.addEventListener('mouseleave', function () { hovering = false; });
   for (var i = 0; i < n; i++) {
@@ -103,9 +123,9 @@ document.documentElement.classList.add('js');
     if (target !== null) {
       var d = target - angle;
       if (Math.abs(d) < 0.1) { angle = target; target = null; }
-      else angle += d * (reduceMotion ? 1 : Math.min(1, dt / 120));
+      else angle += d * (reduceMotion ? 1 : Math.min(1, dt / 140));
     } else if (!paused && !hovering && !focused) {
-      angle -= dt * 0.012;   // spin speed (degrees per millisecond)
+      angle -= dt * 0.008;   // spin speed (degrees per millisecond)
     }
     draw();
     requestAnimationFrame(tick);
