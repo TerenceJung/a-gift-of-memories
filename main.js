@@ -26,13 +26,12 @@ document.documentElement.classList.add('js');
 })();
 
 // ----- Photo orbit (home page hero) -----
-// Photos circle slowly around a glowing ring. Pauses on hover, on keyboard focus,
-// or with the Pause button. Clicking a photo opens that person's bio on the About page.
+// Photos circle around a glowing ring over the landscape. Pauses on hover, on keyboard
+// focus, or with the Pause button. Clicking a photo opens that person's bio on the About page.
 (function () {
   var root = document.querySelector('[data-orbit]');
   if (!root) return;
 
-  var stage = root.querySelector('.orbit-stage');
   var ring = root.querySelector('.orbit-ring');
   var sparksBox = root.querySelector('.orbit-sparks');
   var items = root.querySelectorAll('.orbit-item');
@@ -45,47 +44,54 @@ document.documentElement.classList.add('js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pauseBtn = root.querySelector('[data-pause]');
 
-  // little glowing dots that travel along the ring
+  // each photo gets its own slight tilt, like prints laid around the ring
+  var tilts = [];
+  for (var i = 0; i < n; i++) tilts.push(((i * 37) % 9) - 4);   // -4..4 degrees
+
   var sparks = [];
-  for (var k = 0; k < 4; k++) {
+  for (var k = 0; k < 6; k++) {
     var d = document.createElement('span');
     d.className = 'orbit-spark';
     sparksBox.appendChild(d);
-    sparks.push({ el: d, offset: k * 90 + 20 });
+    sparks.push({ el: d, offset: k * 60 + 15 });
   }
 
   function geometry() {
-    var w = stage.clientWidth, h = stage.clientHeight;
-    var cardW = items[0].offsetWidth;
-    var rx = w < 700 ? w / 2 - cardW * 0.42 : Math.min(w / 2 - cardW * 0.3, 600);
-    var ry = Math.max(h * 0.2, rx * 0.2);
-    return { rx: rx, ry: ry, cx: w / 2, cy: h / 2 };
+    var w = root.clientWidth, h = root.clientHeight;
+    var small = w < 700;
+    return {
+      cx: w / 2,
+      cy: h * (small ? 0.46 : 0.47),
+      rx: small ? w * 0.44 : w * 0.42,
+      ry: h * (small ? 0.2 : 0.2)
+    };
   }
 
   function draw() {
     var g = geometry();
     ring.style.width = (g.rx * 2) + 'px';
     ring.style.height = (g.ry * 2) + 'px';
+    ring.style.transform = 'translate(' + (g.cx - g.rx) + 'px,' + (g.cy - g.ry) + 'px)';
 
     for (var i = 0; i < n; i++) {
       var t = (angle + i * step) * Math.PI / 180;
-      var depth = (Math.cos(t) + 1) / 2;            // 1 = front, 0 = back
-      var x = Math.sin(t) * g.rx;
-      var y = Math.cos(t) * g.ry;
-      var scale = 0.38 + 0.62 * depth;
-      var turn = -Math.sin(t) * 32;                   // side photos angle away
+      var depth = (Math.cos(t) + 1) / 2;              // 1 = front, 0 = back
+      var x = g.cx + Math.sin(t) * g.rx;
+      var y = g.cy + Math.cos(t) * g.ry;
+      var scale = 0.25 + 0.75 * Math.pow(depth, 4);
+      var turn = -Math.sin(t) * 18;
       items[i].style.transform =
-        'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) perspective(900px) rotateY(' + turn.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
-      items[i].style.opacity = (0.3 + 0.7 * depth).toFixed(3);
-      items[i].style.zIndex = 10 + Math.round(depth * 100);
-      items[i].style.filter = depth < 0.55 ? 'blur(' + ((0.55 - depth) * 3.2).toFixed(2) + 'px) brightness(' + (0.7 + 0.5 * depth).toFixed(2) + ')' : 'none';
+        'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) perspective(900px) rotateY(' + turn.toFixed(1) + 'deg) rotate(' + tilts[i] + 'deg) scale(' + scale.toFixed(3) + ')';
+      items[i].style.zIndex = 10 + Math.round(depth * 200);
+      items[i].style.opacity = (0.75 + 0.25 * depth).toFixed(2);
+      items[i].style.filter = depth < 0.45 ? 'blur(' + ((0.45 - depth) * 4).toFixed(2) + 'px)' : 'none';
     }
 
     for (var s = 0; s < sparks.length; s++) {
-      var a = (angle * 2.2 + sparks[s].offset) * Math.PI / 180;
+      var a = (angle * 1.8 + sparks[s].offset) * Math.PI / 180;
       var sd = (Math.cos(a) + 1) / 2;
-      sparks[s].el.style.transform = 'translate(' + (g.cx + Math.sin(a) * g.rx).toFixed(1) + 'px,' + (g.cy + Math.cos(a) * g.ry).toFixed(1) + 'px)';
-      sparks[s].el.style.opacity = (0.25 + 0.75 * sd).toFixed(2);
+      sparks[s].el.style.transform = 'translate(' + (g.cx + Math.sin(a) * g.rx).toFixed(1) + 'px,' + (g.cy + Math.cos(a) * g.ry).toFixed(1) + 'px) scale(' + (0.5 + 0.7 * sd).toFixed(2) + ')';
+      sparks[s].el.style.opacity = (0.5 + 0.5 * sd).toFixed(2);
     }
   }
 
@@ -104,14 +110,15 @@ document.documentElement.classList.add('js');
   root.querySelector('[data-next]').addEventListener('click', function () { goTo(frontIndex() + 1); });
   root.querySelector('[data-prev]').addEventListener('click', function () { goTo(frontIndex() - 1); });
   pauseBtn.addEventListener('click', function () { setPaused(!paused); });
-  stage.addEventListener('mouseenter', function () { hovering = true; });
-  stage.addEventListener('mouseleave', function () { hovering = false; });
-  for (var i = 0; i < n; i++) {
+  var list = root.querySelector('.orbit-list');
+  list.addEventListener('mouseover', function () { hovering = true; });
+  list.addEventListener('mouseleave', function () { hovering = false; });
+  for (var i2 = 0; i2 < n; i2++) {
     (function (idx) {
       var link = items[idx].querySelector('a');
       link.addEventListener('focus', function () { focused = true; goTo(idx); });
       link.addEventListener('blur', function () { focused = false; });
-    })(i);
+    })(i2);
   }
 
   if (reduceMotion) setPaused(true);
@@ -125,7 +132,7 @@ document.documentElement.classList.add('js');
       if (Math.abs(d) < 0.1) { angle = target; target = null; }
       else angle += d * (reduceMotion ? 1 : Math.min(1, dt / 140));
     } else if (!paused && !hovering && !focused) {
-      angle -= dt * 0.008;   // spin speed (degrees per millisecond)
+      angle -= dt * 0.006;   // spin speed (degrees per millisecond)
     }
     draw();
     requestAnimationFrame(tick);

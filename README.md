@@ -51,3 +51,8 @@ The spinning photos are in `index.html`, inside `<ul class="carousel-ring">`. Ea
 Each `<li class="orbit-item">` is one photo, linked to bio cards `#person-1` through `#person-8` on `about.html`.
 To add a photo, replace that item's `<span class="orbit-ph">...</span>` with `<img src="person1.jpg" alt="Photo of NAME">`.
 Landscape (sideways) photos look best.
+
+**Update 2:** the home page now opens with a golden-hour scene and 12 photos orbiting a glowing ring
+(photos link to bio cards `#person-1` to `#person-12` on `about.html`).
+- **Real background photo:** add a landscape photo named `hero-bg.jpg` (wide, at least 1600px across) to the repository. It automatically covers the drawn scene.
+- **Photos on the ring:** in `index.html`, replace an item's `<span class="orbit-ph" aria-hidden="true"></span>` with `<img src="person1.jpg" alt="Photo of NAME">`, and replace `[TBD name]` in the line under it.
